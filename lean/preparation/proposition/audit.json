@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 不满足 G.Connected。单顶点图连通，有度 0，也在原文约定的范围内。",
+      "clause": "finite-simple-connected",
+      "conclusion": "重标号保持所有前提，并可与结论的同构复合，所以 Fin n 上的普遍命题覆盖任意有限顶点集。",
+      "definitions": "Fin n 固定顶点数，SimpleGraph 使用无环且对称的邻接关系，G.Connected 断言图非空且顶点对可达。",
+      "dependencies": "论文 §1.1 第 1 页首段及 §6.4 第 20 页第一条，冻结 README 第 5 行，数学上使用有限顶点集的编号双射。",
+      "hypotheses": "有限性和简单性进入类型，G.Connected 是显式前提。题面的 finite, connected, simple 对应中文“有限、连通、简单”。",
+      "nonvacuity": "四顶点完全图可在 Fin 4 上表示，任意两不同顶点有边，因而是非平凡的允许输入。",
+      "quantifiers": "任意 n∈ℕ 及任意 Fin n 上的 G 都受全称量词约束。一个有限图可经任意顶点编号进入这个域。",
+      "scope_and_credit": "这一条落实 Frasser 原问的输入域。全称量词涵盖所有这样的图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 d=0。在连通图中 d=0 只能发生于单顶点图。低度连通图也进入待分类集合。",
+      "clause": "common-degree",
+      "conclusion": "如果存在结论中的同构，同构诱导各顶点邻居集合的双射，因此 d=k+K−1。克隆度为 (K−1)+k，旗度为 K+(k−1)。这个等式来自展开定义。",
+      "definitions": "G.neighborSet x 是所有与 x 相邻的顶点，Nat.card 对应其有限基数，所以等式正是通常的无向简单图度数条件。",
+      "dependencies": "冻结 README 第 5 行，Target.lean 第 38 行，定理 4.1(ii) 及其两类顶点的度数计算。",
+      "hypotheses": "冻结题面 regular 与“正则”要求同图内度数恒定。d 未预先指定，也未要求等于三。",
+      "nonvacuity": "K₄ 与 K_{3,3} 的公度均为 3。Fano 平面 K=1 的构造也有公度 3。",
+      "quantifiers": "对已固定的 G，先存在一个自然数 d，再对所有顶点 x 要求邻居数等于 d。",
+      "scope_and_credit": "第 6.4 节第一条按正则性量化。第 6.4 节第三条另问是否穷尽与构造具有相同度和多重性的正则图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只计不同端点，重复端点无附加条件。定义允许最大条数为一或二，也允许恰好三。连通的不同端点至少有一条最短路。",
+      "clause": "geodesic-bound",
+      "conclusion": "注入三元素集合等价于最短路数≤3。至多三条时可编号得到单射，存在单射时四条不同最短路会迫使两个编号相同。相邻端点的唯一一条边构成最短路。",
+      "definitions": "连通图中 G.dist x y 为最少边数。若长度恰为距离的游走重复顶点，删去两次出现之间的非空闭游走即得到更短游走，故这类游走都是路径。每条最短路径也给出该子类型的元素，长度相等的证明无关。",
+      "dependencies": "定义 1.1 和随后关于嵌套层级的说明，印刷及 PDF 第 1–2 页。定理 4.1(v) 在构造族内另行给出实际最大值 K。 定义原句为 “A connected graph 𝐺 is called 𝐾-geodetic if every pair of distinct vertices is\nconnected by at most 𝐾 distinct geodesics.”",
+      "hypotheses": "G.Connected 确保端点可达。英文 any two distinct vertices、at most three shortest paths 和中文“每对不同顶点”“至多有三条最短路”分别对应 x≠y、距离长度条件与单射的三元素陪域。",
+      "nonvacuity": "K₄ 每对不同端点恰有一条最短路。K_{3,3} 的异侧端点相邻，同侧两个不同端点可经对侧任意一个顶点，恰有三条长度二的最短路。",
+      "quantifiers": "任意 x,y∈Fin n 且 x≠y，存在从该端点对的最短游走类型到 Fin 3 的单射。单射可依端点而异。",
+      "scope_and_credit": "沿 Frasser 定义 1.1 使用上界语义。输入端的数字 3 与结论端的团大小 K 分属不同量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小 k=3，v=7，排除 q=1 的退化三角形。未附加 Desargues 性或素数幂条件。",
+      "clause": "projective-plane-incidence",
+      "conclusion": "每个通常意义的有限投影平面可依该参数重标号。反向由两条唯一性及非退化性得到投影平面：取两个共线点及一个线外点，三边并集有 3k−3 个点，剩下 (k−2)²>0 个点，取其一即得到四个任意三点不共线的点。",
+      "definitions": "以 Fin v 分别编号 v 个点和 v 条线，I p b 表示点在线上。令 q=k−1，则 k≥3 等价于 q≥2，且 v=k(k−1)+1=q²+q+1。",
+      "dependencies": "论文 §1.2 第 2–3 页、引理 2.1、定理 4.1 第 12 页。有限平面维持同阶的点线基数关系。",
+      "hypotheses": "k、v 的数值关系、两条关联基数条件及两条 ∃! 公理同时成立，与原文的对称 2-(v,k,1) 设计和中文有限投影平面相符。",
+      "nonvacuity": "Fano 平面有七点、七线，每条线三点，每点三线，且具有两条唯一性公理。",
+      "quantifiers": "结论存在 v、k 和 I。每点与每线各有 k 个关联对象。对任意两不同点存在唯一共同线，对任意两不同线存在唯一交点。",
+      "scope_and_credit": "第 6.4 节第一条限定投影平面旗图。设计参数与点线关联采用 Frasser 的指标一构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1 的每个点只有一个克隆，恢复点旗图。任一无关联证明的点线对均不产生旗。目标第 42 行要求 K>0。",
+      "clause": "flag-and-clone-vertices",
+      "conclusion": "点克隆数 vK，旗数 vk，合计 v(k+K)。编号点和线时分别取双射，重标号及团内编号均给出构造图同构。",
+      "definitions": "FrasserFlag I 是关联点线对的子类型，证明无关确保同一关联对只对应一个旗。Fin v × Fin K 是点克隆类型，⊕ 使克隆和旗互不混同。",
+      "dependencies": "论文定义 2.2、定义 3.1 顶点集、定理 4.1(i)，冻结 README 第 13 行。",
+      "hypotheses": "定义 3.1 取所有点团与原旗集的不交并。中英文均保留点、线、旗的区别，并说每个点被同大小的团替换。",
+      "nonvacuity": "Fano 平面 K=1 有七个点克隆和二十一个旗。",
+      "quantifiers": "给定 I 和一个全局 K，对每点 p 取 K 个 (p,i)，对每个满足 I p b 的点线对取一个旗顶点。",
+      "scope_and_credit": "这里展开的是 Frasser 构造的点顶点。旗保持原样，线充当旗团的标签。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1 时没有团内边。同一点的两个不同旗对应不同线，可以经点团形成长度二的最短路。共享一条线的不同旗必对应不同点。",
+      "clause": "expansion-adjacency",
+      "conclusion": "邻接定义穷尽四种构造子组合。symm 的同型分支翻转相等与不等，混合两支相同，loopless 由同型分支的不同条件推出，得到所需简单无向图。",
+      "definitions": "同一点的不同克隆相邻，克隆与其对应点的所有旗相邻，同一条线的不同旗相邻。Lean 对克隆要求 x.1=y.1 与 x≠y，对旗要求 f.val.2=g.val.2 与 f≠g。",
+      "dependencies": "印刷及 PDF 第 9–10 页定义 3.1 的 Class I、II、III 与冻结 README 第 13 行。",
+      "hypotheses": "定义 3.1 把三类边列为全部边。中英文假设给出相同三类，包括点团内的边。跨不同点的克隆无边，跨不同线的旗无边。",
+      "nonvacuity": "Fano 平面任一条线有三个旗且构成三角形，任一点的克隆同时邻接该点的三面旗。",
+      "quantifiers": "全体无序顶点对按两端的和类型分支判定邻接。点旗边的两个有序方向具有同一条件。",
+      "scope_and_credit": "给出 Frasser 的全部构造邻接。定理 4.1 中的度、距离与多重性结论由此构造导出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1、2、3 均是实际可用的构造参数，由同构和最短路上界推得此范围。K=0 无法作为见证。",
+      "clause": "positive-uniform-clique-size",
+      "conclusion": "存在式保留了原问的展开参数。若展开与满足三测地前提的 G 同构，取同一点的两面异线旗，其最短路一对一经过该点的 K 个克隆，故必有 K≤3。 这两旗因异线不相邻，其共同邻居恰为该点的 K 个克隆，因此对应的距离为二且最短路恰有 K 条。",
+      "definitions": "0<K 使每个 Fin K 非空，点团内邻接由同点克隆互异给出。",
+      "dependencies": "定义 3.1 与定理 4.1(v)、推论 4.2–4.4，冻结 README 第 13 行。",
+      "hypotheses": "冻结题面的 same positive size 与中文“同一正整数大小”相合。定理 4.1 允许任意正整数 K 进行构造。",
+      "nonvacuity": "可用同一 Fano 平面分别取 K=1、2、3，点团依次为单点、边、三角形。",
+      "quantifiers": "K 在已给定输入图之后存在，且是整张展开图共用的一个自然数。",
+      "scope_and_credit": "推论 4.4 给出恰有三条最短路的构造实例。第一条所量化的三测地类也覆盖 K=1、2 的实例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K₄ 的最大最短路数是一，足以否证定义 1.1 下的至多三版本。K_{3,3} 的最大值恰为三，也否证把输入收窄至实际最大值为三的版本。这两个图的度与多重性组合各异，应依同度同多重性的题意另行比对。",
+      "clause": "classification-up-to-isomorphism",
+      "conclusion": "目标为原问的全称方向。其否定只需一个满足输入前提而无任何展开见证的图。由 k≥3、v=k(k−1)+1 和 K≥1，任何结论图至少有 7·4=28 个顶点。K₄ 与 K_{3,3} 分别只有 4、6 个顶点，故都可否证该全称命题。",
+      "definitions": "Nonempty (G ≃g frasserExpandedFlagGraph I K) 使用保持且反映邻接的顶点双射表达同构存在。双射也保持顶点数、度、距离和最短路条数。",
+      "dependencies": "§6.4 第 20 页第一条、定义 3.1、第 12–15 页定理 4.1(i)(ii)(iv)(v)。定理给出从设计参数到图及其性质的构造方向。",
+      "hypotheses": "纸面 §6.4 第一条的 “is a clique expansion” 按通常的无标号图分类理解。英文 isomorphic 与中文“同构”准确表达该等同标准。",
+      "nonvacuity": "定理 4.1 的展开实例提供正向存在见证。K₄ 和 K_{3,3} 提供不同输入，反驳全称结论的同时验证其前提确实可满足。",
+      "quantifiers": "对于每一张满足全部前提的 G，存在 v,k,K,I，并要求平面条件、K>0 和至少一个图同构同时成立。",
+      "scope_and_credit": "命题来源归 Carlos E. Frasser。K₄ 和 K_{3,3} 的反例论证由本次评审给出，精确覆盖这一条全称断言，不代表其他未录问题已回答。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3959101596c092148f37097181ba24f66999c4b0bdf356fa5475f97ab146163d",
+  "repository": "lean4human/L4H-20261215-072342-2E58-RegularTrigeodeticGraphsAreProjectivePlaneFlagExpansions",
+  "reviewer_operation": "site-review-NIUcLPORqJQsW7YhppQNBGD25PpugmQJGG96YnRNg4w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "同版管理回读 frozen-admin.json 和 admin-current.json 字节一致。revision 和 publishedRevision 均为 1，repository.publicationUrl 锁定 23ee3f60305bfc9c6ecf7ff956c5b2b33034d92f，与 review-context.json 的 sourceRevision 相符。Target.lean 的 SHA-256 为 e42cd67ce7f91aaaa39ea5887bf529de47bf3c886992629e7c4a6bcc39acc470，与目标坐标一致。英文冻结原句、两语题面和 Lean 均覆盖该第一条的全称问题，并保留了证明或否证这个命题所需的全部内容。\n\ncontent.targetRegistration.kind=open-question、form=open-question、source=research-paper 与所选版本给出该提问的方式一致。authors 与第一条实际保存引文的 origin.proposers 都是 Carlos E. Frasser，origin.year=2026，定位 §6.4 第 20 页第一条。第二条实际保存的引文定位定义 3.1 第 9–10 页。两条引文均无 role，记录分别承载原问和构造定义，管理详情无 written-proof 或 prior-solution。原文定理 4.1 给出一族正则 K-geodetic 图及其参数，确立从设计到图的构造方向。固定版中该条仍以分类问题提出，所附档案也只覆盖另一题的三个不变量。\n\n本站所录第一条的纸面否证可由 K₄ 或 K_{3,3} 逐条核查。K₄ 最大最短路数为一，依定义 1.1 仍属三测地图。K_{3,3} 最大值恰为三，因同侧不同顶点的共同邻居恰为对侧三个顶点。两图连通、简单、三正则且均少于展开所需的 28 个顶点，也都有小于 4 的直径。两种反例均为评审推导，固定版没有在该条下给出这些反例。它们没有承载于已保存的文献引文中，故与站内证明或否证回执应分别记录。\n\n其他 §6.4 条目的纸面范围可单独核对。第二条若将 BIBD 表示解释为定理 4.1 的指标一对称设计展开，取三测地即包含第一条。若允许其他 BIBD 及表示方式，第一条的反例只直接排除投影平面团展开。第三条若按同度和实际最大最短路数解读，可取模 11 的无向图，差为 ±1、±3 时相邻。差集里任意两个不同元素之差均不在差集中，因此此图四正则且无三角形。其补图六正则。补图的一对不相邻点在原图相邻，另外九点中两端各有三个原图邻居且彼此不重，故补图恰有三个共同邻居。补图连通、直径二、最大最短路数三，匹配论文 §5 例子的度六与最大值三，而 11 个顶点达不到展开的下界 28。这个例子覆盖第三条所说的同度、同多重性比较。第四条问距离正则，独立于上述分类。对 K=1，关联的点旗边有零个共同邻居，而同线旗边有 k−2>0 个共同邻居。对 K≥2，同点克隆边有 k+K−2 个共同邻居，点旗边有 K−1 个，两数不同。故定义 3.1 允许的构造均不满足距离正则图对相邻点共同邻居数恒定的必要条件。\n\n第 6.5 节五个编号题的范围逐项列于 proposal.review_scope.correspondence.scope。尤其 Problem 4 是连通性和结构性质，其档案及登记题号只承载点连通度、边连通度、围长。该成果与第 6.4 节的分类全称命题方向及结论不同，没有作为本站此题的完整解答引用。",
+  "source_digest": "2e4ae2cc84835125540907a1efa0f09e917f141273d1ce97570f92ab3ecb73cd",
+  "target_id": "proposition"
+}
