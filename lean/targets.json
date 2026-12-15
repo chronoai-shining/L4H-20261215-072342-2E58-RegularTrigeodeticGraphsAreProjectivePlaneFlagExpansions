@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-072342-2E58-RegularTrigeodeticGraphsAreProjectivePlaneFlagExpansions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e42cd67ce7f91aaaa39ea5887bf529de47bf3c886992629e7c4a6bcc39acc470",
+      "source": {
+        "revision": "23ee3f60305bfc9c6ecf7ff956c5b2b33034d92f",
+        "path": "README.md",
+        "sha256": "2e4ae2cc84835125540907a1efa0f09e917f141273d1ce97570f92ab3ecb73cd",
+        "authors": [
+          "Carlos E. Frasser"
+        ],
+        "locator": "Section 6.4, first item, printed and PDF page 20.",
+        "prior_credit": "Carlos E. Frasser gives the construction in Definition 3.1 and poses this classification question in Section 6.4."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is every finite, connected, simple, regular trigeodetic graph isomorphic to a clique expansion of the point–flag graph of some finite projective plane?",
+          "title": "Are all regular trigeodetic graphs clique expansions of projective-plane flag graphs?",
+          "value": "Formalizing the universal assertion allows a counterexample to settle whether this construction exhausts the regular trigeodetic graphs."
+        },
+        "zh": {
+          "statement": "每个有限、连通、简单的正则三测地图，是否都同构于某个有限投影平面的点旗图的团展开？",
+          "title": "每个正则三测地图都是投影平面旗图的团展开吗？",
+          "value": "把全称断言写成可验证命题后，一个反例就能裁定该构造是否穷尽正则三测地图。"
+        }
+      }
+    }
+  }
 }
