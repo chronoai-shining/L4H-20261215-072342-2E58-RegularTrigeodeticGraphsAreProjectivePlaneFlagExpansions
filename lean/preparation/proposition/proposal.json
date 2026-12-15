@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is every finite, connected, simple, regular trigeodetic graph isomorphic to a clique expansion of the point–flag graph of some finite projective plane?",
+      "id": "finite-simple-connected",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every finite, connected, simple, regular trigeodetic graph isomorphic to a clique expansion of the point–flag graph of some finite projective plane?",
+      "id": "common-degree",
+      "lean_fragment": "    (∃ d : ℕ, ∀ x : Fin n, Nat.card (G.neighborSet x) = d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Trigeodetic means that any two distinct vertices have at most three shortest paths.",
+      "id": "geodesic-bound",
+      "lean_fragment": "    (∀ x y : Fin n, x ≠ y →\n      ∃ f : {w : G.Walk x y // w.length = G.dist x y} → Fin 3, Function.Injective f) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a projective plane of order $q\\ge 2$, the point–flag graph has the points and incident point–line flags as vertices.",
+      "id": "projective-plane-incidence",
+      "lean_fragment": "def frasserProjectivePlane {v : ℕ} (I : Fin v → Fin v → Prop) (k : ℕ) : Prop :=\n  3 ≤ k ∧\n  v = k * (k - 1) + 1 ∧\n  (∀ p : Fin v, Nat.card {b : Fin v // I p b} = k) ∧\n  (∀ b : Fin v, Nat.card {p : Fin v // I p b} = k) ∧\n  (∀ p q : Fin v, p ≠ q → ∃! b : Fin v, I p b ∧ I q b) ∧\n  (∀ b c : Fin v, b ≠ c → ∃! p : Fin v, I p b ∧ I p c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a projective plane of order $q\\ge 2$, the point–flag graph has the points and incident point–line flags as vertices. Replace every point by a clique of the same positive size $K$.",
+      "id": "flag-and-clone-vertices",
+      "lean_fragment": "abbrev FrasserFlag {v : ℕ} (I : Fin v → Fin v → Prop) :=\n  {f : Fin v × Fin v // I f.1 f.2}\n\nabbrev FrasserExpandedFlagVertex {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :=\n  (Fin v × Fin K) ⊕ FrasserFlag I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each flag is adjacent to all vertices of its point clique, and distinct flags are adjacent when they share a line. These edges and the edges inside point cliques exhaust the edge set.",
+      "id": "expansion-adjacency",
+      "lean_fragment": "abbrev frasserExpandedFlagAdj {v : ℕ} {I : Fin v → Fin v → Prop} {K : ℕ} :\n    FrasserExpandedFlagVertex I K → FrasserExpandedFlagVertex I K → Prop\n  | .inl x, .inl y => x.1 = y.1 ∧ x ≠ y\n  | .inl x, .inr f => x.1 = f.val.1\n  | .inr f, .inl x => x.1 = f.val.1\n  | .inr f, .inr g => f.val.2 = g.val.2 ∧ f ≠ g\n\nabbrev frasserExpandedFlagGraph {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :\n    SimpleGraph (FrasserExpandedFlagVertex I K) where\n  Adj := frasserExpandedFlagAdj\n  symm := ⟨by\n    rintro (x | f) (y | g) h\n    · exact ⟨h.1.symm, h.2.symm⟩\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by rintro (x | f) h <;> exact h.2 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace every point by a clique of the same positive size $K$.",
+      "id": "positive-uniform-clique-size",
+      "lean_fragment": "    ∃ v k K : ℕ, ∃ I : Fin v → Fin v → Prop,\n      frasserProjectivePlane I k ∧ 0 < K ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every finite, connected, simple, regular trigeodetic graph isomorphic to a clique expansion of the point–flag graph of some finite projective plane?",
+      "id": "classification-up-to-isomorphism",
+      "lean_fragment": "    ∃ v k K : ℕ, ∃ I : Fin v → Fin v → Prop,\n      frasserProjectivePlane I k ∧ 0 < K ∧\n      Nonempty (G ≃g frasserExpandedFlagGraph I K)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23ee3f60305bfc9c6ecf7ff956c5b2b33034d92f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the first item of §6.4 as a universal proposition. The complete graph on four vertices disproves it on paper. The graph is 3-regular and has a unique shortest path for each distinct pair, while every admissible expansion has at least 28 vertices. The complete bipartite graph with two parts of size three also refutes the assertion with maximum shortest-path multiplicity exactly three.",
+      "credit": "Carlos E. Frasser gives the source construction in Definition 3.1 and Theorem 4.1 and states the classification question in §6.4, first unnumbered item, printed and PDF p. 20 of arXiv:2612.17499v1. The paper counterexamples described here are deductions in this review.",
+      "motivation": "Frasser’s construction raises a converse question about all finite connected simple regular graphs with at most three shortest paths per distinct vertex pair.",
+      "statement": "Is every finite, connected, simple, regular trigeodetic graph isomorphic to a clique expansion of the point–flag graph of some finite projective plane?",
+      "title": "Are all regular trigeodetic graphs clique expansions of projective-plane flag graphs?"
+    },
+    "zh": {
+      "contribution": "将第 6.4 节第一条写成全称命题。四顶点完全图为三正则，每对不同顶点之间恰有一条最短路，而满足所录定义的展开至少有 28 个顶点，因此给出纸面否证。两侧各有三个顶点的完全二部图给出最大最短路条数恰为三时的反例。",
+      "credit": "Carlos E. Frasser 在 arXiv:2612.17499v1 的定义 3.1 和定理 4.1 给出构造，并在印刷及 PDF 第 20 页第 6.4 节第一条提出分类问题。这里的反例由本次评审作纸面推导。",
+      "motivation": "Frasser 的构造引出一个反向分类问题。每对不同顶点之间至多有三条最短路的有限连通简单正则图，是否全都属于这一构造？",
+      "statement": "每个有限、连通、简单的正则三测地图，是否都同构于某个有限投影平面的点旗图的团展开？",
+      "title": "每个正则三测地图都是投影平面旗图的团展开吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-072342-2E58-RegularTrigeodeticGraphsAreProjectivePlaneFlagExpansions",
+  "review_scope": {
+    "boundary_cases": "连通性排除零顶点图。单顶点图正则度为 0，三测地条件因无不同顶点而成立。相邻顶点有唯一长度一的最短路。允许 K=1，给出原点旗图。K=0、阶数 q<2 的退化入射结构不在结论见证域内。 同一条最短路的长度以边数计算。",
+    "correspondence": {
+      "conclusion": "对每张满足假设的图，存在某个有限投影平面及一个全局统一的正整数团大小，使该图与定义 3.1 的点团展开图同构。一个图可以有多个同构或平面见证。",
+      "correspondence": "冻结 README 第 5、13 行与管理详情 content.translations.en 的题面及假设逐字相同。中文第 1 句保留有限、连通、简单、正则、三测地、同构和有限投影平面，中文假设保留至多三、q≥2、正整数 K 和全部边。两种题名以“旗图”简写，完整题面用“点旗图”限定构造。管理详情中的 en.assumptions 和 zh.assumptions 各含 q\\ge 2、K 两式。所附 KaTeX 快照逐式对应，MathML 读作 q≥2 与 K。",
+      "definitions": "印刷及 PDF 第 1–2 页定义 1.1 及紧接的嵌套说明给出不同顶点间最短路数至多三。§§1.2–1.3、定义 2.2 和印刷及 PDF 第 9–10 页定义 3.1 给出点、旗、等大的非空点团和三类边。定理 4.1 第 12–15 页给出 k≥3、K≥1、顶点数 v(k+K)、度 k+K−1、直径 4、实际最大最短路条数 K。",
+      "hypotheses": "对任意有限连通简单图，假设所有顶点的度相同，且每对不同顶点之间的最短路总数至多三。度 d 在每张图内统一，由图决定。原文的三测地类也包含测地图和二测地图。",
+      "reviewer": "site-review-NIUcLPORqJQsW7YhppQNBGD25PpugmQJGG96YnRNg4w",
+      "scope": "§6.4 第 1 条（录入）问每个正则三测地图是否属于投影平面点旗图的团展开，以同构为准。\n§6.4 第 2 条（未录入）问每个正则 K-geodetic 图是否有 BIBD 表示，原句为 “Every regular 𝐾-geodetic graph has a BIBD representation.” 界限可变，表示的定义须按该条单独核定。\n§6.4 第 3 条（未录入）问构造是否穷尽同度、同最短路多重性的正则图，原句为 “The constructed graphs exhaust all possible regular graphs with the same degree and\n        geodesic multiplicity.” 比较对象须匹配所说的参数。\n§6.4 第 4 条（未录入）问构造出的图是否距离正则，原句为 “The resulting graphs are distance-regular.” 这涉及交数条件。\n§6.5 第 1 题（未录入）研究其他受控交结构能否给出可团展开的测地基图，包括唯一最短路及内部点类顶点数的限制。\n§6.5 第 2 题（未录入）研究以其他图取代点的展开，要求考察距离保持与规定的最短路提升条数。\n§6.5 第 3 题（未录入）研究展开图的自同构群及设计自同构的延拓范围。原文已说明设计自同构的自然作用及点团内置换子群。\n§6.5 第 4 题（未录入）研究构造族的点连通度、边连通度、围长及其他结构性质。所附档案为另一题 L4H-20261214-224145-27FB-ExpandedFlagGraphConnectivityAndGirth，覆盖其中三个列明的不变量。\n§6.5 第 5 题（未录入）研究设计参数 (v,k,λ,K) 能否限制其他正则 K-geodetic 图的结构。第 6.5 节的五道编号题均定位于印刷及 PDF 第 21 页。",
+      "source_statement": "arXiv:2612.17499v1，印刷及 PDF 第 20 页 §6.4，接在 “In particular, it does not prove that:” 之后的第一条未编号原句为 “Every regular trigeodetic graph is a clique expansion of a projective-plane flag graph.” README 第 5 行把该全称断言写成是否成立的问题，补足 §1.1 的有限、连通、简单约定，并明确图同构。管理详情的中文题面逐项对应。"
+    },
+    "dependencies": "核验以同版 arXiv PDF 及与该 PDF 的 pdftotext -layout 抽取逐字节相同的固定文本、README.md、Target.lean、review-context.json、frozen-admin.json、admin-current.json 和公式快照为依据。PDF SHA-256 为 c99a51b8ffbaafd097a0f574dbedea6c79c668af588df73b40d882697e429641。管理两份回读逐字节相同。Target.lean、SubmittedTarget.lean、Implementation.lean 及管理回读中的 Lean 文件内容具有同一目标摘要。数学对应使用定义 1.1、定义 3.1、定理 4.1 和图论基本论证。档案所述 §6.5 第 4 题结果为 κ=k、λ=min(k+K−1,k(k−1))、围长=3，覆盖 k≥3 的有限对称 2-(v,k,1) 设计和 K≥1，档案仍把其他结构性质留在范围之外。",
+    "domains": "任意有限顶点集均可经双射重标号为 Fin n。点集与线集分别重标号到 Fin v，由两个参数位置区分两种角色。I 是任意命题值关联关系，所录平面包括一切满足入射公理的有限投影平面。",
+    "nonvacuity": "完全图 K₄ 与完全二部图 K_{3,3} 都是非平凡的左侧实例。Fano 平面及 K=1 给出真实的允许展开，有 28 个顶点。一个允许展开作为输入可取恒等同构，右侧所描述的图类有实例。",
+    "preparer": "site-publication-23ee3f60305bfc9c6ecf7ff956c5b2b33034d92f",
+    "reviewer": "site-review-NIUcLPORqJQsW7YhppQNBGD25PpugmQJGG96YnRNg4w",
+    "source_sha256": "2e4ae2cc84835125540907a1efa0f09e917f141273d1ce97570f92ab3ecb73cd",
+    "target_digest": "e42cd67ce7f91aaaa39ea5887bf529de47bf3c886992629e7c4a6bcc39acc470"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carlos E. Frasser"
+    ],
+    "locator": "Section 6.4, first item, printed and PDF page 20.",
+    "path": "README.md",
+    "prior_credit": "Carlos E. Frasser gives the construction in Definition 3.1 and poses this classification question in Section 6.4.",
+    "revision": "23ee3f60305bfc9c6ecf7ff956c5b2b33034d92f",
+    "sha256": "2e4ae2cc84835125540907a1efa0f09e917f141273d1ce97570f92ab3ecb73cd"
+  },
+  "source_digest": "2e4ae2cc84835125540907a1efa0f09e917f141273d1ce97570f92ab3ecb73cd",
+  "sources": {
+    "README.md": {
+      "sha256": "2e4ae2cc84835125540907a1efa0f09e917f141273d1ce97570f92ab3ecb73cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev FrasserFlag {v : ℕ} (I : Fin v → Fin v → Prop) :=\n  {f : Fin v × Fin v // I f.1 f.2}\n\nabbrev FrasserExpandedFlagVertex {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :=\n  (Fin v × Fin K) ⊕ FrasserFlag I\n\nabbrev frasserExpandedFlagAdj {v : ℕ} {I : Fin v → Fin v → Prop} {K : ℕ} :\n    FrasserExpandedFlagVertex I K → FrasserExpandedFlagVertex I K → Prop\n  | .inl x, .inl y => x.1 = y.1 ∧ x ≠ y\n  | .inl x, .inr f => x.1 = f.val.1\n  | .inr f, .inl x => x.1 = f.val.1\n  | .inr f, .inr g => f.val.2 = g.val.2 ∧ f ≠ g\n\nabbrev frasserExpandedFlagGraph {v : ℕ} (I : Fin v → Fin v → Prop) (K : ℕ) :\n    SimpleGraph (FrasserExpandedFlagVertex I K) where\n  Adj := frasserExpandedFlagAdj\n  symm := ⟨by\n    rintro (x | f) (y | g) h\n    · exact ⟨h.1.symm, h.2.symm⟩\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by rintro (x | f) h <;> exact h.2 rfl⟩\n\ndef frasserProjectivePlane {v : ℕ} (I : Fin v → Fin v → Prop) (k : ℕ) : Prop :=\n  3 ≤ k ∧\n  v = k * (k - 1) + 1 ∧\n  (∀ p : Fin v, Nat.card {b : Fin v // I p b} = k) ∧\n  (∀ b : Fin v, Nat.card {p : Fin v // I p b} = k) ∧\n  (∀ p q : Fin v, p ≠ q → ∃! b : Fin v, I p b ∧ I q b) ∧\n  (∀ b c : Fin v, b ≠ c → ∃! p : Fin v, I p b ∧ I p c)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    G.Connected →\n    (∃ d : ℕ, ∀ x : Fin n, Nat.card (G.neighborSet x) = d) →\n    (∀ x y : Fin n, x ≠ y →\n      ∃ f : {w : G.Walk x y // w.length = G.dist x y} → Fin 3, Function.Injective f) →\n    ∃ v k K : ℕ, ∃ I : Fin v → Fin v → Prop,\n      frasserProjectivePlane I k ∧ 0 < K ∧\n      Nonempty (G ≃g frasserExpandedFlagGraph I K)\n",
+    "state": "preparing",
+    "target_digest": "e42cd67ce7f91aaaa39ea5887bf529de47bf3c886992629e7c4a6bcc39acc470"
+  },
+  "target_id": "proposition"
+}
